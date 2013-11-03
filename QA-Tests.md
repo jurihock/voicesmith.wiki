@@ -1,22 +1,16 @@
 ## Legend
 
-* `WH` wired headset/headphones
+* `WH` wired headset/headphones connection
+* `BT` bluetooth on/off switch (smartphone settings)
 * `BH` bluetooth headset connection
-* `BT` bluetooth on/off settings (smartphone)
-* `BM` bluetooth option (app)
+* `BM` bluetooth on/off switch (app settings)
 
-## Test cases
+## Test correctness of audio routing
 
-|Option|States 1|States 2|States 3|States 4|States 5|States 6|
-|------|--------|--------|--------|--------|--------|--------|
-|`WH`|on/off|on|on|off|on|off|
-|`BH`|on|off|off|off|on/off|off|
-|`BT`|on|on|off|off|on/off|on|
-|`BM`|on|on|on|on/off|off|on|
-
-* **Result 1:** Audio routing through `BH`.
-* **Result 2:** Audio routing through `WH` after a short startup delay.
-* **Result 3:** Immediately audio routing through `WH`.
-* **Result 4:** Message.
-* **Result 5:** Audio routing through `WH`.
-* **Result 6:** Message.
+|Options|Test case 1|Test case 2|Test case 3|Test case 4|Test case 5|Test case 6|
+|-------|--------|--------|--------|--------|--------|--------|
+|`WH`|on|on/off|on|on|off|off|
+|`BT`|on/off|on|off|on|on|off|
+|`BH`|on/off|on|off|off|off|off|
+|`BM`|off|on|on|on|on|on/off|
+|**Expected results**|Audio routing through `WH`|Audio routing through `BH`|Immediate audio routing through `WH`|Audio routing through `WH` after a short startup delay|Error message after a short delay|Immediate error message|
