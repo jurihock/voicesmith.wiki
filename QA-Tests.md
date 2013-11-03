@@ -1,5 +1,3 @@
-# QA Tests
-
 ## Legend
 
 * `WH` wired headset/headphones
