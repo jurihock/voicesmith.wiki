@@ -90,7 +90,7 @@ If the build fails, install missing software dependencies.
 
 ## IDE project preparation
 
-In addition to the main source files Voicesmith, project contains a separate library for GUI controls:
+In addition to the main source files, Voicesmith project contains a separate library for custom GUI controls:
 
 `~/voicesmith/greendroid/GreenDroid`
 
