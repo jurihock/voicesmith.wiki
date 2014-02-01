@@ -14,7 +14,7 @@ Optional command line tools:
 
 An IDE of your choice:
 
-* [Eclipse](http://www.eclipse.org) 3.6.2 (Helios) or greater with [JDT](http://www.eclipse.org/jdt) plugin
+* [Eclipse](http://www.eclipse.org) 3.6.2 (Helios) or greater with [ADT](http://developer.android.com/tools/sdk/eclipse-adt.html) plugin
 * [IntelliJ IDEA](http://www.jetbrains.com/idea) community or ultimate edition
 
 Specific Linux dependencies:
@@ -22,9 +22,9 @@ Specific Linux dependencies:
 * GNU C Library 2.7 or greater
 * Some additional 32-bit libraries on 64-bit systems
 
-## Basic development tools installation
+## Basic installation of development tools
 
-Choose a root directory for development tools, e.g. `~/android`. It is important to have write permissions in this directory!
+Choose a root directory for development tools, e.g. `~/android`. It is necessary to have write permissions in this directory!
 
 Extract the Java and Android stuff in corresponding child directories like `jdk`, `sdk` and `ndk`.
 
@@ -40,16 +40,16 @@ export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk
 export PATH=$PATH:$JAVA_HOME/bin:$ANDROID_SDK_HOME/tools:$ANDROID_SDK_HOME/platform-tools:$ANDROID_NDK_ROOT
 ```
 
-Call this profile before executing development tools.
+Simply call this profile **every time** before executing development tools.
 
 Lauch the Android SDK manager `android` and install at least:
 
 * Android SDK tools
 * Android SDK Platform-tools
 * Android SDK Build-tools
-* Android 2.2 (API 8) / SDK Platform
+* Android **2.2** (**API 8**) / SDK Platform
 
-Lauch the prefered IDE, install missing plugins like JDT, configure it for specific needs.
+Lauch the prefered IDE, install missing plugins like ADT, configure it for specific needs.
 
 ## Source code preparation
 
@@ -63,6 +63,8 @@ In the future pull the latest changes as stated below:
 
 ```
 cd ~/voicesmith
+```
+```
 git pull && git submodule update --init --recursive
 ```
 
@@ -78,6 +80,27 @@ Finally change into working directory and make a test build:
 ```
 cd ~/voicesmith/voicesmith
 . ~/android/androidrc
+```
+```
 make build
 make release
 ```
+
+If the build fails, install missing software dependencies.
+
+## IDE project preparation
+
+In addition to the main source files Voicesmith project contains a separate library for GUI controls:
+
+`~/voicesmith/greendroid/GreenDroid`
+
+Read corresponding IDE manuals how to handle Android library projects:
+
+* [Managing projects from Eclipse](http://developer.android.com/tools/projects/projects-eclipse.html)
+* [Managing projects from IntelliJ IDEA](http://www.jetbrains.com/idea/webhelp/android.html)
+
+Specific IDE project settings are not provided with the source code, except of the Ant build settings.
+
+You're be able to build and debug Voicesmith from the IDE on a [hardware device](http://developer.android.com/tools/device.html). The device emulator may not work properly.
+
+Furthermore you need to manually call `make build` after changing the native code in the `jni` project directory.
