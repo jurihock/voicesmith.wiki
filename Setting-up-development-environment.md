@@ -94,7 +94,7 @@ In addition to the main source files Voicesmith project contains a separate libr
 
 `~/voicesmith/greendroid/GreenDroid`
 
-Read corresponding IDE manuals how to handle Android library projects:
+Read corresponding IDE manual pages, how to handle Android library projects:
 
 * [Managing projects from Eclipse](http://developer.android.com/tools/projects/projects-eclipse.html)
 * [Managing projects from IntelliJ IDEA](http://www.jetbrains.com/idea/webhelp/android.html)
