@@ -8,6 +8,7 @@ Fundamental development kits:
 
 Optional command line tools:
 
+* [Git](http://www.git-scm.com)
 * [GNU Make](http://www.gnu.org/software/make) (try [Cygwin](http://www.cygwin.com) or similar on Microsoft Windows)
 * [Apache Ant](http://ant.apache.org/)
 
@@ -29,7 +30,7 @@ Extract the Java and Android stuff in corresponding child directories like `jdk`
 
 Put IDE files into `eclipse` or `idea` child directory.
 
-Create a shell environment profile:
+Create a shell environment profile, e.g. `androidrc`:
 
 ```
 ANDROID_HOME=~/android
@@ -50,3 +51,33 @@ Lauch the Android SDK manager `android` and install at least:
 
 Lauch the prefered IDE, install missing plugins like JDT, configure it for specific needs.
 
+## Source code preparation
+
+Clone the GitHub repository, e.g. into `~/voicesmith`:
+
+```
+git clone --recurse https://github.com/jurihock/voicesmith.git ~/voicesmith
+```
+
+In the future pull the latest changes as stated below:
+
+```
+cd ~/voicesmith
+git pull && git submodule update --init --recursive
+```
+
+Make twice a simple configuration file, which contains the Android SDK path:
+
+```
+echo "sdk.dir=~/android/sdk" > ~/voicesmith/voicesmith/local.properties
+echo "sdk.dir=~/android/sdk" > ~/voicesmith/greendroid/GreenDroid/local.properties
+```
+
+Finally change into working directory and make a test build:
+
+```
+cd ~/voicesmith/voicesmith
+. ~/android/androidrc
+make build
+make release
+```
