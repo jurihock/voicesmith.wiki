@@ -103,4 +103,4 @@ Specific IDE project settings are not provided with the source code, except of t
 
 You're be able to build and debug Voicesmith from the IDE on a [hardware device](http://developer.android.com/tools/device.html). The device emulator doesn't work properly.
 
-Furthermore you need to manually call `make build` after changing the native code in the `jni` project directory.
+Furthermore you need to manually call `make build` again after changing the native code in the `jni` project directory.
